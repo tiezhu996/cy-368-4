@@ -106,6 +106,32 @@ body {
   padding-bottom: 6px;
 }
 
+.feature-panel {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.feature-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 56px color-mix(in srgb, #1d2229 14%, transparent);
+}
+
+.feature-panel:focus-visible {
+  outline: 2px solid #546a7b;
+  outline-offset: 2px;
+}
+
+.feature-panel.is-active {
+  border-color: #546a7b;
+  background: color-mix(in srgb, #546a7b 10%, #f5f6f1 90%);
+  box-shadow: 0 18px 50px color-mix(in srgb, #546a7b 22%, transparent);
+}
+
+.feature-panel.is-active .pill {
+  background: color-mix(in srgb, #b84a37 22%, transparent);
+}
+
 .feature-panel strong {
   display: block;
   margin: 10px 0;
@@ -117,6 +143,33 @@ body {
 
 .work-panel {
   margin-top: 26px;
+}
+
+.filter-tag {
+  font-weight: 600;
+  color: color-mix(in srgb, #1d2229 70%, #546a7b 30%);
+  font-size: 0.85em;
+}
+
+.empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  border: 1px dashed color-mix(in srgb, #1d2229 20%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, #f5f6f1 60%, transparent);
+}
+
+.empty-text {
+  margin: 0 0 8px;
+  font-size: clamp(16px, 2vw, 18px);
+  font-weight: 600;
+  color: color-mix(in srgb, #1d2229 80%, #546a7b 20%);
+}
+
+.empty-hint {
+  margin: 0;
+  font-size: 14px;
+  color: color-mix(in srgb, #1d2229 55%, #546a7b 45%);
 }
 
 .plain-table {

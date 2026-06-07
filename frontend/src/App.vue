@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { fetchOverview } from "./api/client";
 import { APP_CODE, APP_NAME } from "./constants/app";
 import { REQUEST_MESSAGES } from "./constants/messages";
@@ -11,6 +11,20 @@ import OperationsTable from "./components/OperationsTable.vue";
 
 const overview = ref<OverviewResponse>(createFallbackOverview());
 const notice = ref(REQUEST_MESSAGES.overviewFallback);
+const activeFeatureTitle = ref<string | null>(null);
+
+const filteredRecords = computed(() => {
+  if (!activeFeatureTitle.value) {
+    return overview.value.records;
+  }
+  return overview.value.records.filter(
+    (record) => record.name === activeFeatureTitle.value
+  );
+});
+
+function handleFeatureSelect(title: string | null) {
+  activeFeatureTitle.value = title;
+}
 
 function goHealth() {
   window.location.href = REQUEST_MESSAGES.healthPath;
@@ -44,10 +58,22 @@ onMounted(async () => {
         </article>
         <MetricGrid :items="overview.kpis" />
       </div>
-      <FeatureStrip :items="overview.features" />
+      <FeatureStrip
+        :items="overview.features"
+        :active-title="activeFeatureTitle"
+        @select="handleFeatureSelect"
+      />
       <section class="work-panel">
-        <h2>运营任务流</h2>
-        <OperationsTable :records="overview.records" />
+        <h2>
+          运营任务流
+          <span v-if="activeFeatureTitle" class="filter-tag">
+            · {{ activeFeatureTitle }}
+          </span>
+        </h2>
+        <OperationsTable
+          :records="filteredRecords"
+          :filter-title="activeFeatureTitle"
+        />
       </section>
     </section>
   </main>
